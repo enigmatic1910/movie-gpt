@@ -3,6 +3,8 @@
 - Create a react app
 - Configured tailwind css
 - Login/Sign Up Page
+- Routing
+- Form Validation
 
 
 # Features

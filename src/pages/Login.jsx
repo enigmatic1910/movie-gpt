@@ -1,10 +1,19 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Header from "../components/Header.jsx";
+import { validateData } from "../utils/validate.js";
 
 const Login = () => {
   const [isSignInForm, setIsSignInForm] = useState(true);
+  const [errorMsg, setErrorMsg] = useState(null);
   const toggleSignInForm = () => {
     setIsSignInForm(!isSignInForm);
+  };
+  const email = useRef(null);
+  const password = useRef(null  );
+  const handleButtonClick = (e) => {
+    e.preventDefault();
+    const error = validateData(email.current.value, password.current.value);
+    setErrorMsg(error)
   };
   return (
     <main className="relative flex min-h-[100dvh] w-full items-center justify-center overflow-hidden px-4 py-20 sm:px-6 md:py-24">
@@ -54,11 +63,12 @@ const Login = () => {
 
         <label
           className="mb-2 text-sm font-medium text-white/80"
-          htmlFor="email"
+          
         >
           Email address
         </label>
         <input
+          ref={email}
           id="email"
           type="email"
           placeholder="you@example.com"
@@ -67,16 +77,19 @@ const Login = () => {
 
         <label
           className="mb-2 mt-5 text-sm font-medium text-white/80"
-          htmlFor="password"
+          
         >
           Password
         </label>
         <input
+          ref={password}
           id="password"
           type="password"
           placeholder="Enter your password"
           className="h-12 rounded-xl border border-white/10 bg-white/8 px-4 text-white outline-none transition placeholder:text-white/40 focus:border-red-400/70 focus:bg-white/10 focus:ring-4 focus:ring-red-500/10"
         />
+
+        <p className="text-red-600">{errorMsg}</p>
 
         <div className="mt-4 flex items-center justify-between text-sm">
           <label className="flex cursor-pointer items-center gap-2 text-white/70">
@@ -94,6 +107,7 @@ const Login = () => {
         <button
           type="submit"
           className="mt-7 h-12 rounded-xl bg-gradient-to-r from-red-600 to-red-500 font-semibold text-white shadow-lg shadow-red-950/30 transition duration-200 hover:-translate-y-0.5 hover:from-red-500 hover:to-orange-500 active:translate-y-0"
+          onClick={handleButtonClick}
         >
           {isSignInForm ? "Sign In" : "Sign Up"}
         </button>
