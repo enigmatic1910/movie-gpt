@@ -1,23 +1,81 @@
 import React, { useRef, useState } from "react";
 import Header from "../components/Header.jsx";
 import { validateData } from "../utils/validate.js";
+import {
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  updateProfile,
+} from "firebase/auth";
+import { auth } from "../utils/firebase.js";
+import { useNavigate } from "react-router";
+import { useDispatch } from "react-redux";
+import { addUser } from "../utils/userSlice.js";
 
 const Login = () => {
   const [isSignInForm, setIsSignInForm] = useState(true);
   const [errorMsg, setErrorMsg] = useState(null);
+
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
   const toggleSignInForm = () => {
     setIsSignInForm(!isSignInForm);
   };
   const email = useRef(null);
-  const password = useRef(null  );
+  const password = useRef(null);
+  const username = useRef(null);
   const handleButtonClick = (e) => {
     e.preventDefault();
     const error = validateData(email.current.value, password.current.value);
-    setErrorMsg(error)
+    setErrorMsg(error);
+
+    if (error) return;
+
+    if (!isSignInForm) {
+      createUserWithEmailAndPassword(
+        auth,
+        email.current.value,
+        password.current.value,
+      )
+        .then((userCredential) => {
+          const user = userCredential.user;
+          return updateProfile(user, {
+            displayName: username.current.value,
+            photoURL: "https://example.com/jane-q-user/profile.jpg",
+          }).then(() => {
+            dispatch(
+              addUser({
+                uid: user.uid,
+                email: user.email,
+                displayName: user.displayName,
+              }),
+            );
+            navigate("/home");
+          });
+        })
+        .catch((error) => {
+          setErrorMsg(error.message);
+        });
+    } else {
+      signInWithEmailAndPassword(
+        auth,
+        email.current.value,
+        password.current.value,
+      )
+        .then((userCredential) => {
+          // Signed in
+          const user = userCredential.user;
+          navigate("/home");
+          // ...
+        })
+        .catch((error) => {
+          const errorCode = error.code;
+          const errorMessage = error.message;
+        });
+    }
   };
   return (
     <main className="relative flex min-h-[100dvh] w-full items-center justify-center overflow-hidden px-4 py-20 sm:px-6 md:py-24">
-      <header className="absolute left-0 top-0 z-20 px-5 py-5 sm:px-8 md:px-12 md:py-8">
+      <header className="absolute inset-x-0 top-0 z-20 px-5 pt-4 pb-5 sm:px-8 md:px-12 md:pb-8">
         <Header />
       </header>
       <img
@@ -53,6 +111,7 @@ const Login = () => {
               Username
             </label>
             <input
+              ref={username}
               id="username"
               type="text"
               placeholder="yourUsername"
@@ -61,10 +120,7 @@ const Login = () => {
           </>
         )}
 
-        <label
-          className="mb-2 text-sm font-medium text-white/80"
-          
-        >
+        <label className="mb-2 text-sm font-medium text-white/80">
           Email address
         </label>
         <input
@@ -75,10 +131,7 @@ const Login = () => {
           className="h-12 rounded-xl border border-white/10 bg-white/8 px-4 text-white outline-none transition placeholder:text-white/40 focus:border-red-400/70 focus:bg-white/10 focus:ring-4 focus:ring-red-500/10"
         />
 
-        <label
-          className="mb-2 mt-5 text-sm font-medium text-white/80"
-          
-        >
+        <label className="mb-2 mt-5 text-sm font-medium text-white/80">
           Password
         </label>
         <input

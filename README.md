@@ -7,6 +7,9 @@
 - Form Validation
 - Firebase setup
 - Deployed application on firebase
+- Create user account on firebase
+- Implemented SignOut
+- Update Profile
 
 
 # Features
