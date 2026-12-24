@@ -5,6 +5,8 @@
 - Login/Sign Up Page
 - Routing
 - Form Validation
+- Firebase setup
+- Deployed application on firebase
 
 
 # Features
