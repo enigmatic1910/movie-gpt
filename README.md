@@ -10,7 +10,7 @@
 - Create user account on firebase
 - Implemented SignOut
 - Update Profile
-
+- TMDB Api for movies data
 
 # Features
 - Login/Sign Up
