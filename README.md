@@ -11,6 +11,7 @@
 - Implemented SignOut
 - Update Profile
 - TMDB Api for movies data
+- Custom Hooks
 
 # Features
 - Login/Sign Up

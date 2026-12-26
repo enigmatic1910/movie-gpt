@@ -1,9 +1,17 @@
-import React from 'react'
+
+import { useSelector } from "react-redux";
+import MovieList from "./MovieList";
 
 const SecondaryContainer = () => {
-  return (
-    <div>SecondaryContainer</div>
-  )
-}
+  
+  const movies = useSelector((state) => state.movies);
 
-export default SecondaryContainer
+  return (
+    <>   
+    <MovieList title={"Popular Movies"} movies={movies.popularMovies} />
+    <MovieList title={"Top Rated Movies"} movies={movies.topRatedMovies} />
+    </>
+  );
+};
+
+export default SecondaryContainer;
