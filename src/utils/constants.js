@@ -1,4 +1,4 @@
-const token = import.meta.env.VITE_API_KEY;
+const token = import.meta.env.VITE_TMDB_ACCESS_TOKEN;
 export const API_OPTIONS = {
   method: "GET",
   headers: {

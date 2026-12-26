@@ -18,6 +18,7 @@ const useNowPlayingMovies = () => {
     );
 
     const json = await movies.json();
+    console.log(json.results)
     dispatch(addNowPlayingMovies(json.results));
   };
 };
